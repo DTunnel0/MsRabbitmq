@@ -841,6 +841,78 @@
         "x-dead-letter-exchange": "dtunnel.requeue",
         "x-dead-letter-routing-key": "ms_vps.state.changed.v1"
       }
+    },
+    {
+      "name": "ms_config.app_service_policy",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "ms_config.app_service_policy.retry",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "dtunnel.requeue",
+        "x-dead-letter-routing-key": "ms_config.app_service_policy"
+      }
+    },
+    {
+      "name": "ms_config.app_service_policy.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "ms_text.app_service_policy",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "ms_text.app_service_policy.retry",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "dtunnel.requeue",
+        "x-dead-letter-routing-key": "ms_text.app_service_policy"
+      }
+    },
+    {
+      "name": "ms_text.app_service_policy.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "ms_device.app_service_policy",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "ms_device.app_service_policy.retry",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "dtunnel.requeue",
+        "x-dead-letter-routing-key": "ms_device.app_service_policy"
+      }
+    },
+    {
+      "name": "ms_device.app_service_policy.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
     }
   ],
   "exchanges": [
@@ -1912,6 +1984,102 @@
       "destination": "ms_vps.state.changed.v1.retry.60000",
       "destination_type": "queue",
       "routing_key": "ms_vps.state.changed.v1.60000",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.events",
+      "vhost": "/",
+      "destination": "ms_config.app_service_policy",
+      "destination_type": "queue",
+      "routing_key": "app.service.policy.v1",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.retry",
+      "vhost": "/",
+      "destination": "ms_config.app_service_policy.retry",
+      "destination_type": "queue",
+      "routing_key": "ms_config.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.requeue",
+      "vhost": "/",
+      "destination": "ms_config.app_service_policy",
+      "destination_type": "queue",
+      "routing_key": "ms_config.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.dlq",
+      "vhost": "/",
+      "destination": "ms_config.app_service_policy.dlq",
+      "destination_type": "queue",
+      "routing_key": "ms_config.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.events",
+      "vhost": "/",
+      "destination": "ms_text.app_service_policy",
+      "destination_type": "queue",
+      "routing_key": "app.service.policy.v1",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.retry",
+      "vhost": "/",
+      "destination": "ms_text.app_service_policy.retry",
+      "destination_type": "queue",
+      "routing_key": "ms_text.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.requeue",
+      "vhost": "/",
+      "destination": "ms_text.app_service_policy",
+      "destination_type": "queue",
+      "routing_key": "ms_text.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.dlq",
+      "vhost": "/",
+      "destination": "ms_text.app_service_policy.dlq",
+      "destination_type": "queue",
+      "routing_key": "ms_text.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.events",
+      "vhost": "/",
+      "destination": "ms_device.app_service_policy",
+      "destination_type": "queue",
+      "routing_key": "app.service.policy.v1",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.retry",
+      "vhost": "/",
+      "destination": "ms_device.app_service_policy.retry",
+      "destination_type": "queue",
+      "routing_key": "ms_device.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.requeue",
+      "vhost": "/",
+      "destination": "ms_device.app_service_policy",
+      "destination_type": "queue",
+      "routing_key": "ms_device.app_service_policy",
+      "arguments": {}
+    },
+    {
+      "source": "dtunnel.dlq",
+      "vhost": "/",
+      "destination": "ms_device.app_service_policy.dlq",
+      "destination_type": "queue",
+      "routing_key": "ms_device.app_service_policy",
       "arguments": {}
     }
   ]

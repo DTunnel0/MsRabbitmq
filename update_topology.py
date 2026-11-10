@@ -35,6 +35,9 @@ STANDARD_QUEUES = {
     "ms_text.user.deleted": ["user.deleted"],
     "ms_text.user.synchronized.v1": ["user.synchronized.v1"],
     "ms_text.member.resources.changed.v1": ["member.resources.changed.v1"],
+    "ms_config.app_service_policy": ["app.service.policy.v1"],
+    "ms_text.app_service_policy": ["app.service.policy.v1"],
+    "ms_device.app_service_policy": ["app.service.policy.v1"],
     "ms_user.entitlement.granted": ["entitlement.granted"],
     "ms_user.entitlement.revoked": ["entitlement.revoked"],
 }
