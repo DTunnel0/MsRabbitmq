@@ -23,6 +23,20 @@ Isso evita o caso de volume antigo com senha divergente e também cria:
 
 O `MsDevice` nao usa mais RabbitMQ para `update_last_seen`; esse fluxo foi movido para Redis.
 
+## Projeção do acesso iOS
+
+O acesso iOS não cria exchange, routing key ou fila específica. A capacidade
+`ios.access`, calculada pelo `MsUser`, viaja no contrato aditivo já existente de
+`user.updated` e nos snapshots `user.synchronized.v1`. Recursos compartilhados
+continuam usando `member.resources.changed.v1`.
+
+Os consumidores relevantes são `ms_config`, `ms_app_config` e `ms_text`, cada
+um com suas filas principal, retry e DLQ já declaradas em `definitions.json`.
+Antes de desligar a gratuidade ou liberar o cliente iOS, confira que os três
+serviços consumiram a mesma geração de projeção. Não adicione uma fila
+`ios.access`: isso duplicaria a fonte de verdade e criaria uma ordem concorrente
+com os eventos de usuário.
+
 As filas dos serviços Python usam uma fila `.retry` com expiração por mensagem.
 O `MsVPS` usa filas de retry por atraso (`.retry.5000` até `.retry.60000`),
 exatamente como o adapter do serviço declara em runtime.
