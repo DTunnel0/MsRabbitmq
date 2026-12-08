@@ -1,0 +1,24 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-json
+
+  - repo: local
+    hooks:
+      - id: shell-syntax
+        name: shell syntax
+        entry: bash -n
+        language: system
+        types: [shell]
+
+      - id: compileall
+        name: compileall
+        entry: env PYTHONPYCACHEPREFIX=/tmp/ms_rabbitmq_precommit python3 -m compileall update_topology.py
+        language: system
+        pass_filenames: false
