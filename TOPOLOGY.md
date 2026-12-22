@@ -74,3 +74,7 @@ O arquivo [definitions.json](./definitions.json) é a fonte executável da
 topologia. Execute `python3 update_topology.py` após qualquer ajuste em
 consumidores, filas ou routing keys. O bootstrap remove apenas as filas
 explicitamente listadas em [obsolete-queues.txt](./obsolete-queues.txt).
+
+## Central de Integridade
+
+O scheduler do MsDevice publica `app.integrity.snapshot.v1` em `dtunnel.events` com confirmação e roteamento obrigatório. Cada uma das filas `ms_config.app.integrity.snapshot.v1`, `ms_app_config.app.integrity.snapshot.v1` e `ms_text.app.integrity.snapshot.v1` tem retry e DLQ próprios. O corpo contém `schema_version` igual a 1, `revision` inteira positiva e `rules`, um objeto de hashes de alvo para vencimentos Unix (0 para permanente). Uma lista vazia é válida. O consumidor substitui a cópia local somente por uma revisão maior. A republicação periódica recupera lacunas. Conferir a revisão aplicada nos três bancos antes de ativar os leitores locais.

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 DEFINITIONS = ROOT / "definitions.json"
 
 STANDARD_QUEUES = {
+    "ms_app_config.app.integrity.snapshot.v1": ["app.integrity.snapshot.v1"],
     "ms_app_config.user.created": ["user.created"],
     "ms_app_config.user.updated": ["user.updated"],
     "ms_app_config.user.deleted": ["user.deleted"],
@@ -16,6 +17,7 @@ STANDARD_QUEUES = {
     "ms_commerce.payment.approved": ["payment.approved"],
     "ms_commerce.payment.cancelled": ["payment.cancelled"],
     "ms_commerce.payment.refunded": ["payment.refund.succeeded"],
+    "ms_config.app.integrity.snapshot.v1": ["app.integrity.snapshot.v1"],
     "ms_config.user.created": ["user.created"],
     "ms_config.user.updated": ["user.updated"],
     "ms_config.user.deleted": ["user.deleted"],
@@ -30,6 +32,7 @@ STANDARD_QUEUES = {
         "entitlement.granted",
         "entitlement.revoked",
     ],
+    "ms_text.app.integrity.snapshot.v1": ["app.integrity.snapshot.v1"],
     "ms_text.user.created": ["user.created"],
     "ms_text.user.updated": ["user.updated"],
     "ms_text.user.deleted": ["user.deleted"],
